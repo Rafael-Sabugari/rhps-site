@@ -11,7 +11,7 @@
   <link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96">
   <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <meta name="theme-color" content="#070b16">
+  <meta name="theme-color" content="#04071a">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
@@ -30,7 +30,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Tenor+Sans&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    // Tela de abertura: só na primeira visita da sessão
+    (function () {
+      var d = document.documentElement; d.classList.add('js');
+      try { if (sessionStorage.getItem('rhps-pre')) d.classList.add('no-pre'); sessionStorage.setItem('rhps-pre', '1'); } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="style.css">
 
   <script type="application/ld+json">
@@ -79,6 +86,14 @@
   </script>
 </head>
 <body>
+  <div class="preloader" aria-hidden="true">
+    <div class="pre-inner">
+      <img src="assets/logo.svg" alt="" width="54" height="54">
+      <p class="pre-name">RHPS <em>Systems</em></p>
+      <p class="pre-sub">SITES · APLICATIVOS · SISTEMAS</p>
+      <span class="pre-bar"><i></i></span>
+    </div>
+  </div>
   <div class="bg-glow" aria-hidden="true"></div>
 
   <header class="topbar">
@@ -162,6 +177,13 @@
         </div>
       </div>
     </section>
+
+    <div class="ticker" aria-label="Serviços">
+      <div class="ticker-track">
+        <ul><li>Criação de sites</li><li>Aplicativos</li><li>Sistemas sob medida</li><li>Lojas virtuais</li><li>Landing pages</li><li>Jales (SP) e região</li></ul>
+        <ul aria-hidden="true"><li>Criação de sites</li><li>Aplicativos</li><li>Sistemas sob medida</li><li>Lojas virtuais</li><li>Landing pages</li><li>Jales (SP) e região</li></ul>
+      </div>
+    </div>
 
     <section id="servicos" class="section">
       <div class="container">
@@ -663,8 +685,13 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    // Esconde a tela de abertura
+    const pre = document.querySelector('.preloader');
+    const hidePre = () => pre.classList.add('done');
+    window.addEventListener('load', () => setTimeout(hidePre, 900));
+    setTimeout(hidePre, 2600);
+
     // Revela os blocos conforme entram na tela
-    document.documentElement.classList.add('js');
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
